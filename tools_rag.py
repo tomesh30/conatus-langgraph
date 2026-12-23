@@ -5,7 +5,7 @@ Mirrors the n8n "search_faq_knowledge_base" vector store tool.
 
 from langchain_community.vectorstores import FAISS
 from langchain_core.tools import tool
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 VECTORSTORE_DIR = "vectorstore"
 _vectorstore = None
@@ -15,9 +15,7 @@ def get_vectorstore():
     global _vectorstore
     if _vectorstore is None:
         print("  [Loading embeddings & FAISS index...]")
-        embeddings = HuggingFaceEmbeddings(
-            model_name="sentence-transformers/all-MiniLM-L6-v2"
-        )
+        embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
         _vectorstore = FAISS.load_local(
             VECTORSTORE_DIR, embeddings, allow_dangerous_deserialization=True
         )

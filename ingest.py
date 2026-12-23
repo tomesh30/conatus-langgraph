@@ -1,12 +1,14 @@
 """
 Build the FAISS vector store from data/knowledge_base.md.
 
-Run this once (and again any time the knowledge base changes):
+Run this once (and again any time the knowledge base changes, and once on
+any new deployment host before api.py/main.py are started):
+
     python ingest.py
 """
 
 from langchain_community.vectorstores import FAISS
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_text_splitters import MarkdownHeaderTextSplitter, RecursiveCharacterTextSplitter
 
 KB_PATH = "data/knowledge_base.md"
@@ -17,8 +19,6 @@ def load_and_split():
     with open(KB_PATH, "r", encoding="utf-8") as f:
         text = f.read()
 
-    # First split on markdown headers so each product section stays coherent,
-    # then sub-split long sections so chunks stay embedding-friendly.
     header_splitter = MarkdownHeaderTextSplitter(
         headers_to_split_on=[("##", "section")]
     )
@@ -33,7 +33,7 @@ def main():
     chunks = load_and_split()
     print(f"Loaded {len(chunks)} chunks from {KB_PATH}")
 
-    embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
     vectorstore = FAISS.from_documents(chunks, embeddings)
     vectorstore.save_local(VECTORSTORE_DIR)
     print(f"Saved FAISS index to ./{VECTORSTORE_DIR}")
