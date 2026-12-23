@@ -22,8 +22,6 @@ __pycache__/
 # A pre-built local vectorstore, if one exists on disk -- the Dockerfile
 # rebuilds this fresh at image-build time via `RUN python ingest.py`, so
 # an old local copy should never be carried in by accident.
-vectorstore/*
-!vectorstore/.gitkeep
 
 # OS cruft
 .DS_Store
