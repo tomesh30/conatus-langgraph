@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.egg-info/
+
+.env
+
+vectorstore/*
+!vectorstore/.gitkeep
+
+# OS/editor noise
+.DS_Store
+.idea/
+.vscode/

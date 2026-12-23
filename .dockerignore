@@ -1,0 +1,30 @@
+# Local environments -- never copy these into the image; the image
+# installs its own dependencies fresh via requirements.txt.
+venv/
+.venv/
+env/
+
+# Python cache/bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Secrets -- NEVER baked into an image. Passed in as real environment
+# variables at `docker run` / in Render's dashboard instead.
+.env
+
+# Version control and editor metadata
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# A pre-built local vectorstore, if one exists on disk -- the Dockerfile
+# rebuilds this fresh at image-build time via `RUN python ingest.py`, so
+# an old local copy should never be carried in by accident.
+vectorstore/*
+!vectorstore/.gitkeep
+
+# OS cruft
+.DS_Store
+Thumbs.db
